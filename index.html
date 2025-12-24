@@ -1,0 +1,203 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Carta Para Ali</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #000000, #4a148c);
+      color: white;
+      overflow: hidden;
+    }
+
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .password-screen {
+      flex-direction: column;
+    }
+
+    h2 {
+      color: #ffeb3b;
+    }
+
+    .input-display {
+      font-size: 24px;
+      margin-top: 20px;
+      letter-spacing: 8px;
+      color: #ffeb3b;
+    }
+
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 60px);
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .key {
+      background-color: #ffeb3b;
+      border: none;
+      border-radius: 10px;
+      font-size: 20px;
+      padding: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .notepad {
+      background-color: #111;
+      border: 4px solid #ffeb3b;
+      padding: 20px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 520px;
+      text-align: left;
+      box-shadow: 0 0 20px #ffeb3b;
+    }
+
+    .notepad h3, .notepad h4 {
+      color: #ffeb3b;
+      text-align: center;
+    }
+
+    /* FOTOS */
+    .photos {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin: 15px 0;
+    }
+
+    .photos img {
+      width: 45%;
+      border-radius: 15px;
+      border: 3px solid #ffeb3b;
+    }
+
+    /* CORAZONES */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: #ffeb3b;
+      font-size: 20px;
+      animation: fall 4s linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- AUDIO -->
+<audio id="music" src="musica.mp3"></audio>
+
+<div id="passwordScreen" class="screen password-screen active">
+  <h2>🔒 Ingresa la contraseña</h2>
+  <div class="input-display" id="inputDisplay">••••</div>
+
+  <div class="keypad">
+    <button class="key" onclick="enterDigit('1')">1</button>
+    <button class="key" onclick="enterDigit('2')">2</button>
+    <button class="key" onclick="enterDigit('3')">3</button>
+    <button class="key" onclick="enterDigit('4')">4</button>
+    <button class="key" onclick="enterDigit('5')">5</button>
+    <button class="key" onclick="enterDigit('6')">6</button>
+    <button class="key" onclick="enterDigit('7')">7</button>
+    <button class="key" onclick="enterDigit('8')">8</button>
+    <button class="key" onclick="enterDigit('9')">9</button>
+    <div></div>
+    <button class="key" onclick="enterDigit('1')">0</button>
+    <div></div>
+  </div>
+</div>
+
+<div id="notepadScreen" class="screen">
+  <div class="notepad">
+    <h3>📅 24 Diciembre 2025</h3>
+    <h4>💌 Ali bonitaa</h4>
+
+    <div class="photos">
+      <img src="foto1.jpg">
+      <img src="foto2.jpg">
+    </div>
+
+    <p>💖 Holaaa solecitoo como estas aparte de hermosotaa? quería decirte que no aguanto estar sin ti, sin verte, te extraño tantooo que ando modo emooo, me acostumbre a verte diario en la uni que ahorita que no te veo mis días son morenos ajajaj también quería decirte que adoro tu sonrisa que sale de ti cuando vez que hago algo tonto o digo algo sin sentido, amo cuando siento que tus ojos no ven nada más que a mi, amo esa sensación de paz que siento cuando me hablas o cuando estás conmigo.
+Me ensañaste que no se necesita demasiado tiempo para saber que si en realidad ames a una persona. entraste a mi vida y me di cuenta que eres eso que me hace feliz, eres eso que tengo siempre en mi mente💖</p>
+  </div>
+</div>
+
+<script>
+  const correctPassword = '1831';
+  let input = '';
+
+  function enterDigit(digit) {
+    if (input.length < 4) input += digit;
+
+    document.getElementById('inputDisplay').textContent =
+      input.padEnd(4, '•');
+
+    if (input.length === 4) {
+      if (input === correctPassword) {
+        abrirCarta();
+      } else {
+        alert('Contraseña incorrecta');
+        input = '';
+        document.getElementById('inputDisplay').textContent = '••••';
+      }
+    }
+  }
+
+  function abrirCarta() {
+    // Vibración (si el celular lo permite)
+    if (navigator.vibrate) {
+      navigator.vibrate([200, 100, 200]);
+    }
+
+    // Música
+    document.getElementById('music').play();
+
+    // Corazones
+    for (let i = 0; i < 100; i++) {
+      crearCorazon();
+    }
+
+    document.getElementById('passwordScreen').classList.remove('active');
+    document.getElementById('notepadScreen').classList.add('active');
+  }
+
+  function crearCorazon() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = (30 + Math.random() * 25) + 'px';
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>
